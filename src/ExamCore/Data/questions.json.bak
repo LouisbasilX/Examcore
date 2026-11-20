@@ -1,0 +1,12 @@
+[
+  { "id": 1, "text": "Which C# keyword declares a value type that cannot be inherited?", "options": ["class", "struct", "interface", "record"], "correctIndex": 1 },
+  { "id": 2, "text": "Which HTTP status code means \"Not Found\"?", "options": ["200", "301", "404", "500"], "correctIndex": 2 },
+  { "id": 3, "text": "Which Git command shows the state of your working tree?", "options": ["git log", "git status", "git diff", "git show"], "correctIndex": 1 },
+  { "id": 4, "text": "What does the async keyword primarily enable in C#?", "options": ["Multithreading", "await / non-blocking flow", "Compile-time constants", "Memory pinning"], "correctIndex": 1 },
+  { "id": 5, "text": "Which LINQ method returns only elements matching a predicate?", "options": ["Select", "Where", "OrderBy", "GroupBy"], "correctIndex": 1 },
+  { "id": 6, "text": "What does the var keyword do in C#?", "options": ["Declares a dynamic type", "Infers the type at compile time", "Declares a variant", "Creates an object"], "correctIndex": 1 },
+  { "id": 7, "text": "Which collection stores key-value pairs?", "options": ["List<T>", "Dictionary<TKey,TValue>", "Queue<T>", "HashSet<T>"], "correctIndex": 1 },
+  { "id": 8, "text": "What is the file extension for a C# source file?", "options": [".cs", ".c#", ".csx", ".csharp"], "correctIndex": 0 },
+  { "id": 9, "text": "Which access modifier makes a member visible only inside its containing type?", "options": ["public", "protected", "internal", "private"], "correctIndex": 3 },
+  { "id": 10, "text": "What does the C# using statement primarily ensure?", "options": ["Namespaces are imported", "IDisposable resources are disposed", "Exceptions are caught", "Threads are synchronized"], "correctIndex": 1 }
+]
