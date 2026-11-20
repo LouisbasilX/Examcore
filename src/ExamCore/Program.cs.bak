@@ -1,0 +1,88 @@
+using System;
+using System.Collections.Generic;
+using System.Windows.Forms;
+using ExamCore.Contracts;
+using ExamCore.Core;
+using ExamCore.Screens;
+using ExamCore.Storage;
+
+namespace ExamCore;
+
+static class Program
+{
+    [STAThread]
+    static void Main()
+    {
+        ApplicationConfiguration.Initialize();
+        Application.SetDefaultVisualStylesMode(VisualStylesMode.Net11);
+
+        var questionRepo = new JsonQuestionRepository();
+        var resultRepo = new JsonResultRepository();
+
+        var role = ShowRoleDialog();
+        if (role is null) return;
+
+        if (role == "teacher")
+        {
+            var login = new TeacherLoginForm();
+            if (!login.ShowAndAuthenticate(out _)) return;
+
+            var bank = new QuestionBankForm();
+            bank.ShowAndManageQuestions(questionRepo);
+
+            var gradebook = new GradebookForm();
+            gradebook.Show(resultRepo.LoadAll());
+            return;
+        }
+
+        // Student flow
+        IReadOnlyList<Question> questions;
+        try
+        {
+            questions = questionRepo.LoadQuestions();
+            if (questions.Count == 0) { MessageBox.Show("No questions found. Ask a teacher to add questions first.", "ExamCore", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+        }
+        catch (Exception ex) { MessageBox.Show($"Failed to load questions: {ex.Message}", "ExamCore", MessageBoxButtons.OK, MessageBoxIcon.Error); return; }
+
+        var start = new StartScreenForm(resultRepo);
+        var name = start.ShowAndGetStudentName();
+        if (name is null) return;
+
+        var session = new ExamSession(name, questions, TimeSpan.FromMinutes(15));
+        var quiz = new QuizForm(session);
+        var result = quiz.RunAndGetResult();
+        if (result is null) return;
+
+        try { resultRepo.Save(result); } catch { }
+        new ResultsScreenForm().ShowResult(result);
+    }
+
+    private static string? ShowRoleDialog()
+    {
+        using var form = new Form
+        {
+            Text = "ExamCore — Choose Role",
+            ClientSize = new Size(360, 220),
+            FormBorderStyle = FormBorderStyle.FixedDialog,
+            StartPosition = FormStartPosition.CenterScreen,
+            MaximizeBox = false,
+            MinimizeBox = false,
+            FormRevealMode = FormRevealMode.Deferred
+        };
+        Theme.StyleForm(form, darkBackground: true);
+
+        form.Controls.Add(new Label { Text = "ExamCore", Font = Theme.TitleFont, ForeColor = Theme.Gold, AutoSize = true, Location = new Point(32, 24) });
+
+        var studentBtn = new Button { Text = "Student", Size = new Size(130, 44), Location = new Point(32, 100) };
+        var teacherBtn = new Button { Text = "Teacher", Size = new Size(130, 44), Location = new Point(180, 100) };
+        Theme.StylePrimaryButton(studentBtn); Theme.StylePrimaryButton(teacherBtn);
+
+        string? chosen = null;
+        studentBtn.Click += (_, _) => { chosen = "student"; form.Close(); };
+        teacherBtn.Click += (_, _) => { chosen = "teacher"; form.Close(); };
+
+        form.Controls.Add(studentBtn); form.Controls.Add(teacherBtn);
+        form.ShowDialog();
+        return chosen;
+    }
+}

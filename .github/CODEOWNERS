@@ -1,0 +1,18 @@
+# Ownership map – replace the placeholder handles with real GitHub usernames.
+
+src/ExamCore/Core/              @ONUAMAH-GITHUB
+src/ExamCore/Program.cs         @ONUAMAH-GITHUB
+src/ExamCore/*.csproj           @ONUAMAH-GITHUB
+tests/                          @ONUAMAH-GITHUB
+
+src/ExamCore/Screens/           @OLUCHUKWU-GITHUB
+docs/srs/                       @OLUCHUKWU-GITHUB
+docs/test-log/                  @OLUCHUKWU-GITHUB
+docs/report/                    @OLUCHUKWU-GITHUB
+
+src/ExamCore/Storage/           @CHIDILIBEMMA-GITHUB
+src/ExamCore/Data/              @CHIDILIBEMMA-GITHUB
+docs/uml/                       @CHIDILIBEMMA-GITHUB
+docs/architecture/              @CHIDILIBEMMA-GITHUB
+
+src/ExamCore/Contracts/         @ONUAMAH-GITHUB @OLUCHUKWU-GITHUB @CHIDILIBEMMA-GITHUB
