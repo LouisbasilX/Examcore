@@ -1,0 +1,4 @@
+[
+  { "id": 1, "topic": "Math - Taylor/Maclaurin", "text": "What is the Maclaurin series expansion for e^x?", "options": ["1 + x + x^2/2! + x^3/3! + ...", "x - x^3/3! + x^5/5! - ...", "1 - x^2/2! + x^4/4! - ...", "x + x^2/2 + x^3/3 + ..."], "correctIndex": 0 },
+  { "id": 2, "topic": "Math - Taylor/Maclaurin", "text": "What is the Maclaurin series for sin(x)?", "options": ["1 + x + x^2/2! + ...", "x - x^3/3! + x^5/5! - ...", "1 - x^2/2! + x^4/4! - ...", "x + x^3/3! + x^5/5! + ..."], "correctIndex": 1 }
+]

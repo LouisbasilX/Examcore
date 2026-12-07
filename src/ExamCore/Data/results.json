@@ -1,0 +1,22 @@
+[
+  {
+    "TestName": "Advanced Mathematics Exam",
+    "StudentName": "Louis",
+    "TakenAt": "2026-12-04T10:30:00",
+    "Score": 4,
+    "Total": 5,
+    "TimeUsed": "00:05:12",
+    "AutoSubmitted": false,
+    "StudentAnswers": { "1": 0, "2": 1 }
+  },
+  {
+    "TestName": "Software Engineering Concepts",
+    "StudentName": "Uzo",
+    "TakenAt": "2026-12-03T14:15:00",
+    "Score": 2,
+    "Total": 2,
+    "TimeUsed": "00:12:45",
+    "AutoSubmitted": false,
+    "StudentAnswers": { "3": 0, "4": 1 }
+  }
+]
